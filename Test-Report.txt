@@ -1,0 +1,9 @@
+0.1.4 AUTHORIZATION UPDATE
+Previous 22 broker/IPC tests: PASS.
+Installer and Steam VDF fixture: PASS.
+OAuth fixture: 12 checks PASS (cryptographic PKCE RFC fixture, independent random state/verifier, exact registered redirect with official HTTPS URL and user:read:chat, wrong host/state/duplicate rejected, local callback, browser closing page, cancellation and port reuse).
+Live HTTPS request to official Twitch /oauth2/validate: HTTP 401 as expected with no token. Network TLS 1.2 works.
+Real Steam config dry-run refused existing wrapper (expected safety guard); no configuration was modified.
+Actual account authorization, EventSub reception and voice priority remain to be tested by streamer.
+No signals were sent to the game and no existing installation was modified.
+Live game smoke test: Twitch connected and native companion detected; two viewer commands received, vocal responses and ACKs succeeded; game and connector closed automatically. Extended live load and GM tests not performed.

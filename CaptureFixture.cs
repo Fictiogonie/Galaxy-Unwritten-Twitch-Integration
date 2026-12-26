@@ -1,0 +1,1 @@
+using System; using System.IO; using System.Web.Script.Serialization; class Capture { static void Main(string[] args){File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"captured.json"),new JavaScriptSerializer().Serialize(args));} }

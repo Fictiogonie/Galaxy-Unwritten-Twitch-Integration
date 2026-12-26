@@ -1,0 +1,14 @@
+*.exe
+*.dll
+*.pdb
+*.zip
+*.dpapi
+*.new
+*.log
+settings.json
+installed.json
+steam-launch.json
+bin/
+obj/
+Before-*/
+LauncherFixture/

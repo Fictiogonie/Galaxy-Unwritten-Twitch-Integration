@@ -1,0 +1,9 @@
+GALAXY UNWRITTEN TWITCH INTEGRATION 0.1.4 - PROTOTYPE
+
+1. Close Galaxy Unwritten and Twitch Integration. If Steam auto-launch is selected, exit Steam fully.
+2. Run GU-Twitch-Setup.exe. Reinstall over the earlier version; retain the automatic Steam checkbox if used.
+3. Start the game normally (or open the Integration shortcut first if manual mode).
+4. Click AUTHORIZE TWITCH. Approve access on the official Twitch page and close the tab.
+5. Connect TWITCH (exact companion name) and optional Game Master with their original in-game AI invitations first. Then copy the matching additional invitation from Integration into the same AI session.
+
+No developer registration or Client ID entry is needed for streamers. The app reads your own Twitch chat only and stores tokens encrypted locally. No resident service or game/save modification. This is an unsigned prototype; real authorization, actual EventSub reception and live voice priority are still being verified. Full source and tests are available separately.
