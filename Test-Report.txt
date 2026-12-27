@@ -1,9 +1,8 @@
-0.1.4 AUTHORIZATION UPDATE
-Previous 22 broker/IPC tests: PASS.
-Installer and Steam VDF fixture: PASS.
-OAuth fixture: 12 checks PASS (cryptographic PKCE RFC fixture, independent random state/verifier, exact registered redirect with official HTTPS URL and user:read:chat, wrong host/state/duplicate rejected, local callback, browser closing page, cancellation and port reuse).
-Live HTTPS request to official Twitch /oauth2/validate: HTTP 401 as expected with no token. Network TLS 1.2 works.
-Real Steam config dry-run refused existing wrapper (expected safety guard); no configuration was modified.
-Actual account authorization, EventSub reception and voice priority remain to be tested by streamer.
-No signals were sent to the game and no existing installation was modified.
-Live game smoke test: Twitch connected and native companion detected; two viewer commands received, vocal responses and ACKs succeeded; game and connector closed automatically. Extended live load and GM tests not performed.
+Version 0.1.9 beta verification
+
+- Windows .NET Framework compiler: build succeeded.
+- CLI self-test: 22 checks passed, including IPC/roles, message filters and deduplication.
+- Installer/Steam fixtures: passed (embedded payload, reversible launch options and clean uninstall).
+- OBS overlay: 18 tests passed, including real local page, counts, rejection, privacy, and read-only routes.
+- Live gameplay on Galaxy Unwritten 1.0.9 beta using the 0.1.8 bridge: actual GU and GM messages, acknowledgments, deferrals/rejections, radio responses, in-game fleet commands, reconnection after a transport interruption and native shutdown verified.
+- 0.1.9 changes invitation wording, documentation and version label, not bridge logic. Native voice activity cannot be guaranteed or inferred from the overlay.

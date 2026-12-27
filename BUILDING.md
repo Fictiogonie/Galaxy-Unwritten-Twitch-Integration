@@ -19,3 +19,4 @@ $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 The OAuth fixture temporarily listens on localhost:3000 and performs an unauthenticated HTTPS request to Twitch's validation endpoint. No Twitch login or real token is required. Close any application already using the port first. A 401 status is expected without credentials. The fixture never modifies Steam or the real game.
 
 Output: GU-Twitch-Setup.exe, GU-Twitch.exe and GU-Twitch-CLI.exe. The setup embeds the latter two and README.txt. The source folder should never contain user settings, OAuth credentials, session invitations, saves, or Steam configuration files.
+The build also includes the OBS overlay and runs its 18 offline tests.

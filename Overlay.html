@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GU · Twitch Signal</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:#edf4ff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden}body{padding:10px}
+#panel{width:min(100%,480px);opacity:0;transition:opacity .25s;text-shadow:0 1px 3px #010410,0 0 6px #000}#panel.show{opacity:1}
+header{display:flex;align-items:center;gap:8px;padding:2px 2px 5px;height:24px}header svg{width:17px;height:17px;filter:drop-shadow(0 1px 2px #151124)}.title{font-size:13px;font-weight:700;letter-spacing:2px;color:#dacbff}#conn{margin-left:auto;font-size:10px;letter-spacing:1px;font-weight:700;color:#77f1cf}#conn:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;box-shadow:0 0 8px currentColor;border-radius:50%;margin-right:5px;vertical-align:1px}
+.meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;border-top:1px solid rgba(187,151,255,.55);border-bottom:1px solid rgba(169,201,255,.28);padding:4px 0 5px;background:linear-gradient(90deg,rgba(8,10,20,.32),rgba(8,10,20,.05))}
+.metric{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:33px;color:var(--tone);font-weight:700}.metric strong{font-size:21px;line-height:24px;font-variant-numeric:tabular-nums}.metric span{font-size:9px;white-space:nowrap;letter-spacing:.6px}
+.wait{--tone:#8cd3ff}.active{--tone:#c6a9ff}.ack{--tone:#78f0b4}.reject{--tone:#ff9298}.closed{--tone:#a6afc6}
+#rows{margin:4px 0 0;display:grid;gap:2px;min-height:75px}
+.item{display:grid;grid-template-columns:29px minmax(0,1fr) 118px;align-items:center;min-height:24px;border-left:2px solid var(--tone);padding:1px 5px 1px 7px;background:linear-gradient(90deg,rgba(8,10,20,.27),rgba(8,10,20,.02));font-size:12px}
+.item[data-state="queued"],.item[data-state="deferred"],.item[data-state="paused"]{--tone:#8cd3ff}.item[data-state="dispatching"],.item[data-state="processing"]{--tone:#c6a9ff}.item[data-state="handled"]{--tone:#78f0b4}.item[data-state="filtered"],.item[data-state="rejected"]{--tone:#ff9298}.item[data-state="expired"],.item[data-state="cleared"]{--tone:#a6afc6}
+.role{font-size:9px;color:#b9bfe0;font-weight:700;letter-spacing:.7px;opacity:.94}.who{font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.state{text-align:right;font-size:10px;letter-spacing:.65px;font-weight:700;color:var(--tone)}
+.page{font-size:9px;letter-spacing:.8px;color:#bac2d3;text-align:right;margin-top:3px;min-height:12px}.empty{font-size:11px;color:#b9c5d5;text-align:center;padding:15px 0}
+</style><body><main id="panel" aria-label="Twitch integration status">
+<header><svg viewBox="0 0 24 24" fill="none" stroke="#cfb7ff" stroke-width="1.7"><path d="M12 2l9 17-9-5-9 5z"/><path d="M12 6v8"/></svg><span class="title">TWITCH LINK</span><span id="conn"></span></header>
+<div class="meter"><div class="metric wait"><strong id="waiting">0</strong><span>WAITING</span></div><div class="metric active"><strong id="processing">0</strong><span>IN PROGRESS</span></div><div class="metric ack"><strong id="acknowledged">0</strong><span>ACK</span></div><div class="metric reject"><strong id="rejected">0</strong><span>REJECTED</span></div><div class="metric closed"><strong id="closed">0</strong><span>EXPIRED / OFF</span></div></div>
+<div id="rows" aria-live="polite"></div><div class="page" id="page"></div></main>
+<script>
+const panel=document.getElementById('panel'),conn=document.getElementById('conn'),rows=document.getElementById('rows'),page=document.getElementById('page');
+const labels={queued:'QUEUED',deferred:'DEFERRED',paused:'WAITING',dispatching:'SENDING',processing:'IN PROGRESS',handled:'ACKNOWLEDGED',filtered:'FILTERED',rejected:'REJECTED',expired:'EXPIRED',cleared:'CANCELLED'};
+const keys=['waiting','processing','acknowledged','rejected','closed'];let list=[],listKey='',slot=0,nextPage=0;
+function pageRender(){const pages=Math.max(1,Math.ceil(list.length/3));slot=slot%pages;rows.replaceChildren();if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='NO RECENT REQUESTS';rows.append(empty);}else for(const entry of list.slice(slot*3,slot*3+3)){const item=document.createElement('div');item.className='item';item.dataset.state=entry.state;for(const [klass,value] of [['role',entry.role],['who',entry.who],['state',labels[entry.state]||'WAITING']]){const e=document.createElement('span');e.className=klass;e.textContent=value;item.append(e);}rows.append(item);}page.textContent=pages>1?'RECENT  '+(slot+1)+' / '+pages:'';}
+function render(d){panel.classList.toggle('show',d.active===true);if(!d.active)return;conn.textContent=d.connected?'LIVE':'OFFLINE';conn.style.color=d.connected?'#77f1cf':'#a6afc6';
+for(const k of keys)document.getElementById(k).textContent=String(d[k]||0);
+const k=JSON.stringify(d.rows||[]),now=Date.now();if(k!==listKey){list=d.rows||[];listKey=k;if(!nextPage){slot=0;nextPage=now+4000;}pageRender();}if(now>=nextPage){slot++;nextPage=now+4000;pageRender();}}
+async function poll(){try{const res=await fetch('/overlay/state',{cache:'no-store'});if(!res.ok)throw Error();render(await res.json());}catch(e){panel.classList.remove('show');}finally{setTimeout(poll,750)}}poll();
+</script></body></html>
